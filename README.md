@@ -19,4 +19,4 @@ Open a new local chat and select the plugin. Ask it to inspect an open document 
 
 ## Verification and updates
 
-Run `python3 -BI artcraft/check.py` from the repository root. Add `--live` to check discovery across installed backends and verify the compact PDF catalog. The server checks stable GitHub Releases weekly while running. To install a newer release, refresh the Git marketplace with `codex plugin marketplace upgrade wonderland-local` and run the plugin add command again.
+Run `python3 -BI artcraft/check.py` from the repository root. Add `--live` to check discovery across installed backends and verify the compact PDF catalog. The server checks stable GitHub Releases (or stable version tags when there is no release) weekly while running. To install a newer release, refresh the Git marketplace with `codex plugin marketplace upgrade wonderland-local` and run the plugin add command again.

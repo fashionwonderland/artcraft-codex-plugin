@@ -15,7 +15,7 @@ from pathlib import Path
 
 
 HOME = Path.home()
-VERSION = "1.3.1"
+VERSION = "1.3.2"
 AUTOMATION_ROOTS = ["--automation-read-root", str(HOME), "--automation-write-root", str(HOME)]
 BUNDLED_CLIS = {"craft-anything": "Craft Anything", "designcraft": "DesignCraft", "photocraft": "PhotoCraft"}
 APPS = {
@@ -479,11 +479,19 @@ def monitor(root, name, version, state):
                         except (OSError, subprocess.SubprocessError) as error:
                             cached["compatibility"] = str(error)
                         try:
-                            url = f"https://api.github.com/repos/fashionwonderland/{name}-codex-plugin/releases/latest"
-                            with urllib.request.urlopen(url, timeout=10) as response:
-                                release = json.load(response)
-                            tag = release["tag_name"].removeprefix("v")
-                            if release["draft"] or release["prerelease"] or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", tag):
+                            base = f"https://api.github.com/repos/fashionwonderland/{name}-codex-plugin"
+                            try:
+                                with urllib.request.urlopen(base + "/releases/latest", timeout=10) as response:
+                                    tag = json.load(response)["tag_name"].removeprefix("v")
+                            except urllib.error.HTTPError as error:
+                                if error.code != 404:
+                                    raise
+                                with urllib.request.urlopen(base + "/tags?per_page=100", timeout=10) as response:
+                                    tags = [item["name"][1:] for item in json.load(response) if re.fullmatch(r"v[0-9]+[.][0-9]+[.][0-9]+", item["name"])]
+                                if not tags:
+                                    raise ValueError("No stable version published")
+                                tag = max(tags, key=lambda value: tuple(map(int, value.split("."))))
+                            if not re.fullmatch(r"[0-9]+[.][0-9]+[.][0-9]+", tag):
                                 raise ValueError("Unexpected stable release")
                             cached["latest"] = tag
                             cached["update_available"] = tuple(map(int, tag.split("."))) > tuple(map(int, version.split(".")))
