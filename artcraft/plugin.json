@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "artcraft",
+  "version": "1.3.1",
+  "description": "One local connection for the ArtCraft creative apps.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "ArtCraft",
+        "shortDescription": "Work across the ArtCraft apps",
+        "longDescription": "Create and edit interface designs, page layouts, images, vectors, video, motion graphics, documents, spreadsheets, presentations, PDFs and software investigations through one local connection.",
+        "developerName": "WONDERLAND STUDIO",
+        "category": "Design",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "defaultPrompt": [
+          "Create or edit an interface in FigCraft.",
+          "Prepare a page layout in DesignCraft.",
+          "Edit an image or vector asset in ArtCraft."
+        ],
+        "brandColor": "#4F78F6"
+      }
+    }
+  }
+}
